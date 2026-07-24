@@ -668,6 +668,11 @@ function New-CommanderDesktopWidget {
     .PARAMETER Width
     The width of the widget. 
     
+    .PARAMETER Screen
+    The index of the screen to place the widget on, where 0 is the primary screen. Defaults to 0.
+    Only useful if more than one screen is connected; the value is ignored (falls back to the
+    primary screen) if it doesn't correspond to a connected screen.
+    
     .PARAMETER MeasurementHistory
     The number of measurements to keep in the graph.
     
@@ -762,6 +767,8 @@ function New-CommanderDesktopWidget {
         [Parameter()]
         [int]$Width = 100,
         [Parameter()]
+        [int]$Screen = 0,
+        [Parameter()]
         [switch]$DisableTransparency,
         [Parameter(ParameterSetName = "Measurement")]
         [int]$MeasurementHistory = 100,
@@ -848,6 +855,7 @@ function New-CommanderDesktopWidget {
     $Widget.Left = $Left
     $Widget.Height = $Height
     $Widget.Width = $Width
+    $Widget.Screen = $Screen
     $Widget.Transparent = -not $DisableTransparency.IsPresent
     $Widget
 }

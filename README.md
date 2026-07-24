@@ -172,6 +172,8 @@ PSCommander providers a desktop widget system that allows you to place text, ima
 
 All widgets are created using the `New-CommanderDesktopWidget` cmdlet in combination with the `New-CommanderDesktop` or `Set-CommanderDesktop` cmdlets.
 
+`Top` and `Left` are relative to the widget's target screen. If you have more than one monitor connected, use the `-Screen` parameter to choose which one to place the widget on, where `0` is the primary screen (the default). Values that don't correspond to a connected screen fall back to the primary screen.
+
 ![](/images/desktop.gif)
 
 #### Text Widget

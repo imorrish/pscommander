@@ -52,5 +52,10 @@ namespace pscommander
         public int Height { get; set; }
         public int Width { get; set; }
         public bool Transparent { get; set; }
+        /// <summary>
+        /// The index of the screen to place the widget on, where 0 is the primary screen.
+        /// Ignored (treated as 0) if the index does not correspond to a connected screen.
+        /// </summary>
+        public int Screen { get; set; }
     }
 }

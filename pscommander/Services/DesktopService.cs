@@ -63,10 +63,6 @@ namespace pscommander
         private void SetDesktopWidget(DesktopWidget widget)
         {
             Window widgetWindow = new Widget();
-            widgetWindow.Top = widget.Top;
-            widgetWindow.Left = widget.Left;
-            widgetWindow.Height = widget.Height;
-            widgetWindow.Width = widget.Width;            
 
             if (widget is TextDesktopWidget textDesktopWidget)
             {
@@ -87,10 +83,6 @@ namespace pscommander
             {
                 widgetWindow = SetDesktopWidgetCustom(customDesktopWidget);
                 if (widgetWindow == null) return;
-                widgetWindow.Top = widget.Top;
-                widgetWindow.Left = widget.Left;
-                widgetWindow.Height = widget.Height;
-                widgetWindow.Width = widget.Width;
             }
 
             if (widget is MeasurementDesktopWidget measurementDesktopWidget)
@@ -104,12 +96,10 @@ namespace pscommander
                 if (dataSource == null) return;
                 widgetWindow = SetDesktopWidgetData(dataDesktopWidget, dataSource);
                 if (widgetWindow == null) return;
-                widgetWindow.Top = widget.Top;
-                widgetWindow.Left = widget.Left;
-                widgetWindow.Height = widget.Height;
-                widgetWindow.Width = widget.Width;
                 widgetWindow.DataContext = dataSource;
             }
+
+            PositionDesktopWidget(widgetWindow, widget);
 
             widgetWindow.AllowsTransparency = widget.Transparent;
             if (widget.Transparent)
@@ -123,6 +113,27 @@ namespace pscommander
             var windowHandle = new WindowInteropHelper(widgetWindow).Handle;
             SetDesktopWidgetParent(windowHandle);
             _windows.Add(widgetWindow);
+        }
+
+        /// <summary>
+        /// Positions and sizes a widget window, offsetting Top/Left by the bounds of the
+        /// screen the widget targets. Falls back to the primary screen (index 0) if the
+        /// widget's screen index doesn't correspond to a currently connected screen.
+        /// </summary>
+        private void PositionDesktopWidget(Window widgetWindow, DesktopWidget widget)
+        {
+            var screens = System.Windows.Forms.Screen.AllScreens;
+            var screenIndex = widget.Screen;
+            if (screenIndex < 0 || screenIndex >= screens.Length)
+            {
+                screenIndex = 0;
+            }
+
+            var bounds = screens[screenIndex].Bounds;
+            widgetWindow.Left = bounds.Left + widget.Left;
+            widgetWindow.Top = bounds.Top + widget.Top;
+            widgetWindow.Height = widget.Height;
+            widgetWindow.Width = widget.Width;
         }
 
         private MeasurementCard SetDesktopWidgetMeasurement(MeasurementDesktopWidget measurementDesktopWidget)
